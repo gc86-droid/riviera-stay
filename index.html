@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Menu d'activités — Côte d'Azur</title>
+  <title>Menu d'activités — Sabine & Greg sur la Côte d'Azur</title>
   
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -52,6 +52,16 @@
       letter-spacing: 0.5px;
       font-weight: 800;
       text-transform: uppercase;
+    }
+    header .names-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.18);
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
     }
     header p {
       margin: 6px 0 0; font-size: 0.8rem;
@@ -182,13 +192,14 @@
 <body>
 
   <header>
-    <h1>Menu d'activités potentielles</h1>
-    <p>Inspirations à picorer : piochez, combinez ou ignorez selon vos envies (sans aucune obligation) !</p>
+    <h1>Menu d'activités & Inspirations</h1>
+    <div class="names-tag">☀️ Sabine & Greg 🌊</div>
+    <p>Carnet d'idées pour te faire découvrir la Côte d'Azur ; pioche, combine, ou ajoute/ignore selon tes envies.</p>
   </header>
 
   <!-- FILTRES -->
   <div class="filters-scroll">
-    <button class="filter-chip active" onclick="filterCategory('all', this)">✨ Toutes les envies</button>
+    <button class="filter-chip active" onclick="filterCategory('all', this)">✨ Toutes nos envies</button>
     <button class="filter-chip" onclick="filterCategory('food', this)">🍋 Délices & Tables</button>
     <button class="filter-chip" onclick="filterCategory('nice', this)">🏛️ Villes & Flâneries</button>
     <button class="filter-chip" onclick="filterCategory('art', this)">🎨 Art & Palais</button>
@@ -202,7 +213,7 @@
   </div>
 
   <div class="base-info">
-    📍 <b>Pied-à-terre :</b> 20 Avenue Mirabeau, Nice (À 8 min de la Gare Nice-Ville)
+    📍 <b>Notre Pied-à-terre :</b> 20 Avenue Mirabeau, Nice (À 8 min de la Gare Nice-Ville)
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -213,17 +224,17 @@
     const activities = [
       {
         id: "base",
-        title: "🏠 Votre Pied-à-Terre",
+        title: "🏠 Notre Pied-à-Terre",
         category: "nice",
         lat: BASE_LOCATION.lat, lng: BASE_LOCATION.lng,
         transport: "walk",
         duration: "Point de départ",
-        desc: "20 Avenue Mirabeau. Votre cocon au cœur de Nice, à deux pas des trams et de la gare.",
+        desc: "20 Avenue Mirabeau. Notre cocon au cœur de Nice, idéalement situé à deux pas des trams et de la gare.",
         heatTip: "Refuge au frais & climatisé",
         isBase: true
       },
 
-      // --- VILLES ET FLÂNERIES (ex-Nice + Cannes/Antibes) ---
+      // --- VILLES ET FLÂNERIES ---
       {
         id: "antibes",
         title: "Vieil Antibes & Remparts ⚓",
@@ -231,7 +242,7 @@
         lat: 43.5808, lng: 7.1239,
         transport: "train",
         duration: "30 min en TER",
-        desc: "Déambulation dans les ruelles pavées et fleuries du vieil Antibes, découverte du marché provençal, et balade vivifiante sur les remparts avec vue sur le Cap d'Antibes.",
+        desc: "Déambulons dans les ruelles pavées et fleuries du vieil Antibes, découvrons le marché provençal et profitons d'une balade vivifiante sur les remparts face au Cap d'Antibes.",
         heatTip: "Brise marine sur les remparts"
       },
       {
@@ -241,7 +252,7 @@
         lat: 43.5528, lng: 7.0174,
         transport: "train",
         duration: "40 min en TER",
-        desc: "Grimpez dans le vieux Cannes (Le Suquet) pour une vue panoramique sur la baie et les îles de Lérins, puis redescendez pour une promenade classique sous les palmiers de la Croisette.",
+        desc: "Grimpons dans le vieux Cannes (Le Suquet) pour une vue panoramique sur la baie et les îles de Lérins, puis redescendons pour une promenade sous les palmiers de la Croisette.",
         heatTip: "Le Suquet est frais le matin"
       },
       {
@@ -251,7 +262,7 @@
         lat: 43.6975, lng: 7.2778,
         transport: "walk",
         duration: "15 min à pied / Tram",
-        desc: "Déambulation dans les ruelles étroites et ombragées, contemplation des magnifiques façades aux couleurs chaudes et églises baroques, et visite du somptueux Palais Lascaris.",
+        desc: "Flânons dans les ruelles étroites et ombragées, admirons les magnifiques façades aux couleurs chaudes et églises baroques, puis visitons le somptueux Palais Lascaris.",
         heatTip: "Ruelles très fraîches à l'ombre"
       },
       {
@@ -261,17 +272,17 @@
         lat: 43.6958, lng: 7.2801,
         transport: "walk",
         duration: "15 min à pied",
-        desc: "Sous-bois ombragés, cascade rafraîchissante et vue panoramique sur toute la baie. <i>Peut s'enchaîner avec une session plage, un déjeuner de mets locaux, ou du pur farniente !</i>",
+        desc: "Rejoignons les sous-bois ombragés, la cascade rafraîchissante et la vue panoramique sur toute la baie. <i>À enchaîner avec une pause plage ou du pur farniente !</i>",
         heatTip: "Ombragé & ascenseur gratuit"
       },
       {
         id: "pelerinage-2000",
-        title: "Sur les pas de mes années 2000 🏫",
+        title: "Sur les pas de mes années collège & lycée (Greg) 🏫",
         category: "nice",
         lat: 43.7082, lng: 7.2652,
         transport: "walk",
         duration: "Circuit flânerie ~1h30",
-        desc: "Promenade nostalgique : Collège Roland Garros, Villa Paradisio, Lycée Calmette, Lycée Masséna & la Coulée Verte.",
+        desc: "Promenade nostalgique sur mes anciens lieux d'études : mon collège Roland Garros, la Villa Paradisio, mon lycée Calmette, le lycée Masséna & la Coulée Verte.",
         heatTip: "Jardin Paradisio & Coulée Verte très frais",
         waypoints: [
           { name: "Collège Roland Garros", lat: 43.7121, lng: 7.2715 },
@@ -289,7 +300,7 @@
         lat: 43.6010, lng: 6.9958,
         transport: "car",
         duration: "40 min en voiture",
-        desc: "Superbe village perché en colline, ancienne terre d'adoption de Picasso, et capitale de la gastronomie et de l'art de vivre. Ses ruelles en colimaçon sont jalonnées de galeries d'art, d'ateliers et de belles fontaines.",
+        desc: "Flânons dans ce superbe village perché, ancienne terre d'adoption de Picasso. Ses ruelles en colimaçon sont jalonnées de galeries d'art, d'ateliers et de belles fontaines.",
         heatTip: "Air frais sur les hauteurs"
       },
       {
@@ -299,7 +310,7 @@
         lat: 43.7597, lng: 7.4646,
         transport: "train",
         duration: "30 min TER (Gare Roquebrune)",
-        desc: "Chef-d'œuvre de l'architecture moderne conçu par Eileen Gray, surplombant la mer à côté du Cabanon de Le Corbusier.",
+        desc: "Visitons ce chef-d'œuvre de l'architecture moderne conçu par Eileen Gray, accroché face à la mer juste à côté du Cabanon de Le Corbusier.",
         heatTip: "Brise marine & intérieur protégé",
         booking: "required",
         bookingText: "Réservation obligatoire (Visites guidées)"
@@ -311,7 +322,7 @@
         lat: 43.6264, lng: 7.1026,
         transport: "car",
         duration: "30 min en voiture",
-        desc: "Un musée exceptionnel dédié au maître cubiste, au pied du village de Biot dans un magnifique parc arboré avec une façade monumentale en mosaïque.",
+        desc: "Découvrons ce musée exceptionnel dédié au maître cubiste, niché au pied du village de Biot dans un magnifique parc arboré avec une façade en mosaïque.",
         heatTip: "Salles d'exposition très fraîches",
         booking: "recommended",
         bookingText: "Réservation conseillée"
@@ -323,17 +334,17 @@
         lat: 43.6288, lng: 7.1002,
         transport: "car",
         duration: "30 min en voiture",
-        desc: "Découvrez le savoir-faire du verre bullé. Observez les maîtres verriers soufflant le verre à la bouche près des fourneaux.",
+        desc: "Observons le savoir-faire du verre bullé et voyons les maîtres verriers souffler le verre à la bouche au plus près des fourneaux.",
         heatTip: "Préférer le matin (chaleur des fours)"
       },
       {
         id: "rothschild",
-        title: "Villa Ephrussi de Rothschild",
+        title: "Villa Ephrussi de Rothschild 🌹",
         category: "art",
         lat: 43.6875, lng: 7.3289,
         transport: "car",
         duration: "25 min en voiture",
-        desc: "Palais d'inspiration florentine au sommet du Cap Ferrat entouré de 9 jardins thématiques magnifiques.",
+        desc: "Parcourons ce palais d'inspiration florentine au sommet du Cap Ferrat, entouré de 9 magnifiques jardins thématiques.",
         heatTip: "À visiter à l'ouverture (09h30)",
         booking: "recommended",
         bookingText: "Réservation en ligne conseillée"
@@ -345,7 +356,7 @@
         lat: 43.6589, lng: 6.9242,
         transport: "car",
         duration: "45 min en voiture",
-        desc: "Usine Historique Fragonard, Musée International de la Parfumerie (MIP), Cathédrale Notre-Dame-du-Puy.",
+        desc: "Sillonnons la capitale mondiale du parfum : l'Usine Historique Fragonard, le Musée International de la Parfumerie (MIP) et la Cathédrale Notre-Dame-du-Puy.",
         heatTip: "Musées très frais",
         waypoints: [
           { name: "Usine Historique Fragonard", lat: 43.6576, lng: 6.9231 },
@@ -362,7 +373,7 @@
         lat: 43.7312, lng: 7.4197,
         transport: "train",
         duration: "20 min TER (depuis Nice-Ville)",
-        desc: "Gare de Monaco, Le Rocher & Palais Princier, Musée Océanographique, Port Hercule, Casino de Monte-Carlo.",
+        desc: "Explorons Le Rocher, le Palais Princier, le Musée Océanographique, le Port Hercule et le mythique Casino de Monte-Carlo.",
         heatTip: "Musées & intérieurs climatisés",
         waypoints: [
           { name: "Gare de Monaco", lat: 43.7384, lng: 7.4190 },
@@ -378,7 +389,7 @@
         lat: 43.7903, lng: 7.6083,
         transport: "train",
         duration: "50 min TER direct",
-        desc: "Le grand rendez-vous du vendredi : maroquinerie, artisanat, cuirs, fromages et spécialités italiennes.<br>💡 <i>Option possible : réserver 1 nuit en Italie, à voir selon la logistique féline !</i>",
+        desc: "Faisons un tour au grand marché du vendredi : maroquinerie, artisanat, cuirs, fromages et spécialités italiennes.<br>💡 <i>Option possible : réserver 1 nuit en Italie, à voir selon notre logistique féline !</i>",
         heatTip: "Train TER confortable & climatisé"
       },
       {
@@ -388,7 +399,7 @@
         lat: 43.7831, lng: 7.5562,
         transport: "car",
         duration: "45 min en voiture / bus",
-        desc: "Juste après la frontière italienne, un jardin botanique féerique accroché à la montagne dévalant jusqu'à la mer Méditerranée.",
+        desc: "Traversons la frontière italienne pour parcourir ce jardin botanique féerique accroché à la montagne et dévalant jusqu'à la mer.",
         heatTip: "Sentiers ombragés sous les pins"
       },
       {
@@ -398,7 +409,7 @@
         lat: 43.7214, lng: 6.9784,
         transport: "car",
         duration: "55 min en voiture",
-        desc: "Nid d'aigle médiéval suspendu à 800m d'altitude au-dessus des Gorges du Loup. Vue spectaculaire.",
+        desc: "Montons admirer ce nid d'aigle médiéval suspendu à 800m d'altitude au-dessus des Gorges du Loup avec un panorama spectaculaire.",
         heatTip: "Air frais d'altitude"
       },
 
@@ -410,19 +421,19 @@
         lat: 43.5069, lng: 7.0464,
         transport: "train",
         duration: "30 min train + 15 min bateau",
-        desc: "Île gérée par des moines, bordée de criques aux eaux cristallines et ombragée de pins parasols. <b>Prévoir la journée entière.</b>",
+        desc: "Embarquons pour cette île gérée par des moines, bordée de criques aux eaux cristallines et ombragée de pins parasols. <b>Prévoir la journée entière.</b>",
         heatTip: "Criques ombragées & baignade",
         booking: "recommended",
         bookingText: "Bateau à réserver à l'avance"
       },
       {
         id: "passable",
-        title: "Plage de Passable (Cap Ferrat)",
+        title: "Plage de Passable (Cap Ferrat) 🌊",
         category: "beach",
         lat: 43.6931, lng: 7.3248,
         transport: "car",
         duration: "25 min en voiture",
-        desc: "Anse d'exception préservée face à la baie de Villefranche. Eau calme, claire et abritée du vent.<br>⚠️ <i>Attention : place de parking difficile à trouver selon l'horaire.</i>",
+        desc: "Profitons d'une baignade dans cette anse d'exception préservée face à la baie de Villefranche. Eau calme, claire et abritée du vent.<br>⚠️ <i>Attention : place de parking difficile selon l'horaire.</i>",
         heatTip: "Baignade idéale en fin d'aprem"
       },
       {
@@ -432,7 +443,7 @@
         lat: 43.7842, lng: 7.5982,
         transport: "train",
         duration: "50 min train + 15 min marche",
-        desc: "Seule plage de sable fin du secteur, accessible par un charmant sentier depuis le <i>Forte dell'Annunziata</i> (départ 5 Corso Toscanini).",
+        desc: "Posons nos serviettes sur la seule plage de sable fin du secteur, accessible par un charmant sentier depuis le <i>Forte dell'Annunziata</i> (départ 5 Corso Toscanini).",
         heatTip: "Eau cristalline & cadre préservé",
         waypoints: [
           { name: "Départ du Sentier (Corso Toscanini)", lat: 43.7858, lng: 7.5998 },
@@ -448,31 +459,31 @@
         lat: 43.8341, lng: 7.5878,
         transport: "car",
         duration: "55 min en voiture",
-        desc: "Corso Cuneo 28, Trucco (Italie). Le chef Antonio Buono signe une cuisine créative. 💡 <b>Menu Valle Roja</b> idéal au déjeuner.",
+        desc: "Corso Cuneo 28, Trucco (Italie). Offrons-nous un moment culinaire d'exception : le chef Antonio Buono signe une cuisine fantastique. 💡 <b>Menu Valle Roja</b> idéal au déjeuner.",
         heatTip: "Espace climatisé au déjeuner",
         booking: "required",
         bookingText: "Réservation indispensable"
       },
       {
         id: "trattoria-libanais",
-        title: "La Trattoria & Au Petit Libanais",
+        title: "La Trattoria & Au Petit Libanais 🍽️",
         category: "food",
         lat: 43.6968, lng: 7.2612,
         transport: "walk",
         duration: "12 min à pied",
-        desc: "• <b>La Trattoria</b> : pizzeria italienne mythique.<br>• <b>Au Petit Libanais</b> : délicieux mezzés frais.",
+        desc: "• <b>La Trattoria</b> : pizzeria italienne mythique du quartier.<br>• <b>Au Petit Libanais</b> : délicieux mezzés ultra-frais.",
         heatTip: "Arriver vers 19h30 (Trattoria)",
         booking: "recommended",
-        bookingText: "Sans résa : arriver très tôt !"
+        bookingText: "Sans résa : arrivons tôt !"
       },
       {
         id: "socca-pilha-or",
-        title: "Socca & Spécialités Niçoises",
+        title: "Socca & Spécialités Niçoises 🍕",
         category: "food",
         lat: 43.6972, lng: 7.2768,
         transport: "walk",
         duration: "10 min à pied",
-        desc: "• <b>Lou Pilha Leva</b> : ambiance bonne franquette.<br>• <b>La Socca d’Or</b> : institution réputée quartier du port.",
+        desc: "Dégustons la vraie socca et les spécialités locales !<br>• <b>Lou Pilha Leva</b> : ambiance bonne franquette au Vieux-Nice.<br>• <b>La Socca d’Or</b> : institution réputée quartier du port.",
         heatTip: "À déguster chaud avec du poivre !"
       },
       {
@@ -482,7 +493,7 @@
         lat: 43.7006, lng: 7.2798,
         transport: "walk",
         duration: "12 min en Tram T1",
-        desc: "Sur la Place Garibaldi, célèbre pour ses écaillers et ses généreux plateaux ultra-frais.",
+        desc: "Régalons-nous sur la Place Garibaldi avec les célèbres plateaux de coquillages et fruits de mer ultra-frais.",
         heatTip: "Terrasse sous les arcades"
       }
     ];
@@ -496,7 +507,7 @@
 
     let markers = {};
     let stepMarkers = [];
-    let activeRouteLines = []; // Gère désormais plusieurs segments de lignes
+    let activeRouteLines = [];
 
     const routeColors = {
       train: '#2D5A27',
@@ -525,9 +536,9 @@
     async function fetchAndDrawRoute(act) {
       clearRouteAndSteps();
 
-      // CAS 1 : ITINÉRAIRE MULTIPLE (Trajet aller + Balade sur place)
+      // CAS 1 : ITINÉRAIRE MULTIPLE
       if (act.waypoints && act.waypoints.length > 0) {
-        const transitProfile = 'driving'; // On utilise driving pour l'approche même en train pour tracer la route globale.
+        const transitProfile = 'driving';
         const leg1Url = `https://router.project-osrm.org/route/v1/${transitProfile}/${BASE_LOCATION.lng},${BASE_LOCATION.lat};${act.waypoints[0].lng},${act.waypoints[0].lat}?overview=full&geometries=geojson`;
         
         const wpCoords = act.waypoints.map(w => `${w.lng},${w.lat}`).join(';');
@@ -538,22 +549,20 @@
           const data1 = await res1.json();
           const data2 = await res2.json();
 
-          // Ligne 1 : L'approche (Couleur du transport)
           if (data1.routes && data1.routes.length > 0) {
             const coords1 = data1.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
             const line1 = L.polyline(coords1, {
               color: routeColors[act.transport] || '#1D5C6E',
               weight: 5, opacity: 0.85, 
-              dashArray: (act.transport === 'train') ? '6, 6' : null // Pointillé si c'est en train
+              dashArray: (act.transport === 'train') ? '6, 6' : null
             }).addTo(map);
             activeRouteLines.push(line1);
           }
 
-          // Ligne 2 : La balade sur place entre les waypoints (Violet Pointillé)
           if (data2.routes && data2.routes.length > 0) {
             const coords2 = data2.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
             const line2 = L.polyline(coords2, {
-              color: '#6B21A8', // Violet "Walk"
+              color: '#6B21A8',
               weight: 5, opacity: 0.9, dashArray: '4, 8'
             }).addTo(map);
             activeRouteLines.push(line2);
@@ -572,7 +581,7 @@
         return;
       }
 
-      // CAS 2 : ITINÉRAIRE SIMPLE (1 seule destination)
+      // CAS 2 : ITINÉRAIRE SIMPLE
       const profile = (act.transport === 'car') ? 'driving' : 'foot';
       const url = `https://router.project-osrm.org/route/v1/${profile}/${BASE_LOCATION.lng},${BASE_LOCATION.lat};${act.lng},${act.lat}?overview=full&geometries=geojson`;
 
@@ -659,4 +668,4 @@
     renderActivities(activities);
   </script>
 </body>
-</html>
+</html>c
